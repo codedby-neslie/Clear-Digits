@@ -1,0 +1,52 @@
+.cpa {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: auto;
+  height: 200px;
+  width: 200px;
+  @include dFlex(center);
+  align-items: center;
+  transition: linear;
+
+  &__bg {
+    position: absolute;
+    transition: linear;
+
+    img {
+      animation: 20s linear rotation_360 infinite ;
+    }
+  }
+
+  &__text {
+    font-size: 50px;
+    font-weight: 700;
+    color: $white;
+  }
+}
+
+// BP: MAX - Desktop
+@media screen and (max-width: $bp_desktop) {
+  .cpa {
+    height: 150px;
+    width: 150px;
+  
+    &__text {
+      font-size: 40px;
+    }
+  }
+}
+
+// BP: MAX - Tablet Landscape
+@media screen and (max-width: $bp_tablet_L) {
+  .cpa {
+    right: -50%;
+  }
+}
+
+// BP: MAX - Tablet Portrait
+@media screen and (max-width: $bp_tablet_P) {
+  .cpa {
+    right: 0;
+  }
+}

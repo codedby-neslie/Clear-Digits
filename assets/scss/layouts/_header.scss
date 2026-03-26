@@ -1,0 +1,146 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 0;
+  border-bottom: 1px solid $color-border;
+  color: #fff;
+  z-index: 100;
+  transition: $transition-smooth;
+
+  .grid {
+    position: absolute;
+
+    &-line {
+      background-color: rgba(159, 161, 163, 0.1);
+    }
+  }
+
+  .container {
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &-logo {
+    display: inline-block;
+    width: 150px;
+    margin-left: 35px;
+  }
+
+  .nav {
+    margin-right: 40px;
+    
+    &__list {
+      @include dFlex(flex-start);
+      gap: 50px;
+
+      &__item {
+        &-link {
+          font-size: 16px;
+          letter-spacing: 1px;
+          cursor: pointer;
+          transition: .2s ease;
+
+          .count {
+            display: inline-block;
+            background-color: gold;
+            color: $d_navy;
+            padding: 3px 7px 2px;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 0;
+            border-radius: 10px;
+            transform: translateY(-2px);
+          }
+
+          &:hover {
+            color: gold;
+          }
+        }
+      }
+    }
+
+  }
+}
+
+
+[data-scrolling-direction="down"][data-scrolling-started="true"] .header {
+  transform: translateY(-102%) rotate(0.001deg);
+}
+
+
+[data-scrolling-transparant="true"] .header {
+  background-color: $navy;
+  backdrop-filter: blur(16px) saturate(180%);
+
+  .grid {
+    position: absolute;
+
+    &-line {
+      background-color: rgba(159, 161, 163, 0.2);
+    }
+  }
+}
+
+
+// BP: MIN - High Resolution
+@media screen and (min-width: $bp_highres) {
+  .header {
+    .nav {
+      &__list {
+        &__item {
+          &-link {
+            font-size: 18px;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// BP: MAX - Tablet Landscape
+@media screen and (max-width: $bp_tablet_L) {
+  .header {
+    padding: 20px 0;
+  
+    &-logo {
+      width: 100px;
+      margin-left: 25px;
+    }
+  
+    .nav {
+      margin-right: 25px;
+      
+      &__list {
+        gap: 40px;
+
+        &__item {
+          &-link {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// BP: MAX - Tablet Portrait
+@media screen and (max-width: $bp_tablet_P) {
+  .header {
+    &-logo {
+      margin-left: 0;
+    }
+  
+    .nav {
+      margin-right: 2px;
+      
+      &__list {
+        gap: 30px;
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+.error {
+  min-height: 90vh;
+  width: 100%;
+  @include dFlex(center);
+  align-content: center;
+  align-items: center;
+  color: $white;
+  padding: 0 $col-gap;
+
+  &__col {
+    width: 50%;
+  }
+
+  &__title {
+    font-size: 5vw;
+  }
+
+  &__details {
+    font-size: 2vw;
+  }
+}
+
+
+// BP: MAX - Desktop
+@media screen and (max-width: $bp_desktop) {
+  .error {
+    justify-content: flex-start;
+  
+    &__col {
+      width: calc(100%/3);
+    }
+  }
+}
+
+
+// BP: MAX - Tablet Portrait
+@media screen and (max-width: $bp_tablet_P) {
+  .error {
+    justify-content: space-between;
+  
+    &__col {
+      width: 50%;
+    }
+  }
+}
+
+// BP: MAX - Mobile
+@media screen and (max-width: $bp_mobile_P) {
+  .error {
+
+    &__title {
+      font-size: 10vw;
+    }
+  
+    &__details {
+      font-size: 4vw;
+      margin-bottom: 10vw;
+    }
+  
+    &__col {
+      width: 100%;
+    }
+  }
+}

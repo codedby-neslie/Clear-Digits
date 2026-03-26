@@ -1,0 +1,7 @@
+SetEnv HTTP_PHP_MAILER_HOST "smtp.gmail.com"
+SetEnv HTTP_PHP_MAILER_PORT 587
+SetEnv HTTP_PHP_MAILER_USERNAME "form.cleardigits@gmail.com"
+SetEnv HTTP_PHP_MAILER_PASSWORD "zqfx twsx kvyq oewu"
+
+RewriteEngine on
+ErrorDocument 404   https://www.cleardigits.co/404/

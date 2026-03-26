@@ -1,0 +1,94 @@
+.btn {
+  position: relative;
+  @include dFlex(space-between);
+  align-items: center;
+  width: $single-grid-col;
+  padding: calc($col-gap/2) $col-gap;
+  border-left: 1px solid $secondary;
+  background-color: rgba($color: $secondary, $alpha: 0.05);
+  cursor: pointer;
+  color: inherit;
+  transition: .2s ease;
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    background-color: $color-border;
+    transition: $transition;
+    transform: perspective(1px);
+  }
+
+  &::before {
+    top: 0;
+    left: 0;
+  }
+  &::after {
+    bottom: 0;
+    right: 0;
+  }
+
+  &-text {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  &-icon {
+    @include dFlex(center);
+    align-items: center;
+    height: 100%;
+    width: 20px;
+    transition: $transition-smooth;
+    
+    svg {
+      display: inline-block;
+      width: 100%;
+      height: auto;
+
+      polyline {
+        stroke: $white;
+        stroke-width: 1.5px;
+        transition: stroke $transition;
+      }
+    }
+  }
+
+  &:hover {
+    border-left-width: 6px;
+
+    &::before, &::after {
+      width: 100%;
+    }
+
+    .btn-icon {
+      transform: translateX(8px);
+
+      svg {
+        polyline {
+          stroke: $secondary;
+        }
+      }
+    }
+  }
+}
+
+
+
+
+// BP: MIN - High Resolution
+@media screen and (min-width: $bp_highres) {
+  .btn {
+    &-text {
+      font-size: 18px;
+    }
+  }
+}
+
+// BP: MAX - Desktop
+@media screen and (max-width: $bp_desktop) {
+  .btn {
+    padding: calc($col-gap/1.5) $col-gap;
+    width: 100%;
+  }
+}

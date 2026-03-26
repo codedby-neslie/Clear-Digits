@@ -1,0 +1,67 @@
+.text-align-right {
+  text-align: right;
+}
+
+.text-color-gold {
+  color: gold;
+}
+
+
+
+// FLEX
+.align-items-center {
+  align-items: center;
+}
+
+.justify-content-end {
+  justify-content: flex-end;
+}
+
+
+.d-inline_block {
+  display: inline-block;
+}
+
+
+.gradient {
+  position: absolute;
+  background: radial-gradient(circle, $secondary 0%, rgba(#000, 0) 70%);
+  width: 100vw;
+  height: 100vw;
+  opacity: 0.6;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.reveal {
+  transition: $transition;
+}
+
+.stagger {
+  overflow: hidden;
+  line-height: 1;
+  cursor: context-menu;
+  color: #fff;
+
+  &__text {
+    text-shadow: 0 1em 0 $secondary;
+  }
+}
+
+
+// BP: MAX - Tablet Landscape
+@media screen and (max-width: $bp_tablet_L) {
+  .gradient {
+    width: 130vw;
+    height: 130vw;
+  }
+}
+
+
+// BP: MAX - Mobile
+@media screen and (max-width: $bp_mobile_P) {
+  .gradient {
+    width: 200vw;
+    height: 200vw;
+  }
+}

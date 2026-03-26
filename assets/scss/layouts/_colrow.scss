@@ -1,0 +1,121 @@
+.row {
+  position: relative;
+  width: 100%;
+}
+
+.col {
+  width: 100%;
+
+  &-50 {
+    width: 50%;
+  }
+
+  &-25 {
+    width: 25%;
+  }
+
+
+  &--flex {
+    display: flex;
+    flex-flow: row wrap;
+  }
+}
+
+.gap-y-20 {
+  gap: 20px 0;
+}
+
+
+
+// BP: MAX - Desktop
+@media screen and (max-width: $bp_desktop) {
+  .col {
+    
+    &-dp-2 {
+      width: calc(100% / 3) * 2;
+    }
+
+    &-dp-1_3 {
+      width: calc(100% / 3);
+    }
+
+
+    &-l-none {
+      display: none;
+    }
+
+    &-l-block {
+      display: block;
+    }
+  }
+}
+
+
+// BP: MAX - Tablet Landscape
+@media screen and (max-width: $bp_tablet_L) {
+  .col {
+
+    &-m-50 {
+      width: 50%;
+    }
+
+    &-m-100 {
+      width: 100%;
+    }
+
+    
+    &-m-none {
+      display: none;
+    }
+
+    &-m-block {
+      display: block;
+    }
+  }
+}
+
+// BP: MAX - Tablet Landscape
+@media screen and (max-width: $bp_tablet_P) {
+  .col {
+
+    &-m-50 {
+      width: 50%;
+    }
+
+    &-mp-100 {
+      width: 100%;
+    }
+
+    
+    &-m-none {
+      display: none;
+    }
+
+    &-m-block {
+      display: block;
+    }
+  }
+}
+
+// BP: MAX - Mobile
+@media screen and (max-width: $bp_mobile_P) {
+  .col {
+
+    &-s-50 {
+      width: 50%;
+    }
+
+    &-s-100 {
+      width: 100%;
+    }
+
+    
+    &-s-none {
+      display: none;
+    }
+
+    &-s-block {
+      display: block;
+    }
+  }
+}

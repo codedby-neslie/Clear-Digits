@@ -1,0 +1,238 @@
+.form {
+  @include dFlex(flex-start);
+  width: 100%;
+  color: $white;
+  letter-spacing: 1px;
+
+  &__group {
+    position: relative;
+    width: 100%;
+    padding: 0 $col-gap;
+    margin-bottom: 80px;
+
+    &__label {
+      display: block;
+
+      &-text {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 20px;
+
+        &.v-required {
+          &::after {
+            content: '*';
+            position: absolute;
+            top: -5px;
+            right: -15px;
+            font-size: 150%;
+            color: $red;
+          }
+        }
+      }
+
+      &-input {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid $color-border;
+        background-color: rgba($color: $white, $alpha: 0.05);
+        transition: $transition-smooth;
+        padding: 25px;
+        width: 100%;
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: inherit;
+      }
+  
+      input {
+        @include ellipsis;
+      }
+  
+      textarea {
+        text-transform: none;
+        min-width: 100%;
+        max-width: 100%;
+        min-height: 150px;
+        max-height: 500px;
+        resize: vertical;
+        line-height: 1.4;
+      }
+    }
+
+    
+
+    &-error {
+      position: absolute;
+      bottom: -30px;
+      left: 0;
+      width: 100%;
+      padding: 0 $col-gap;
+      text-align: right;
+      color: $red;
+      animation: 1s fadeIn_right forwards;
+      display: none;
+    }
+
+
+    &--cta {
+      padding: 0;
+      margin: 0;
+    }
+
+
+    &.is-invalid{
+      .form__group__label-input {
+        border-color: $red;
+        background-color: rgba($color: $red, $alpha: 0.05);
+      }
+      .form__group-error {
+        display: block;
+      }
+    }
+  }
+
+
+  &__status {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 1000;
+    @include glassMorph;
+    display: none;
+
+    &__box {
+      @include pCenter;
+      @include dFlex(center);
+      align-content: center;
+      width: 100%;
+      min-width: 300px;
+      max-width: 30vw;
+      height: 250px;
+      border-radius: 10px;
+      padding: 20px;
+      background-color: $white;
+      z-index: 1;
+      text-align: center;
+      display: none;
+      animation: fadeIn_up .8s ease forwards;
+
+      &-title {
+        display: block;
+        width: 100%;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+      }
+
+      &-msg {
+        font-size: 18px;
+      }
+
+
+      &.is-success {
+        .form__status__box-title {
+          color: $green;
+        }
+      }
+  
+      &.is-error {
+        .form__status__box-title {
+          color: $red;
+        }
+      }
+    }
+
+    &__loader {
+      @include pCenter;
+      @include dFlex(space-between);
+      width: 70px;
+      height: 15px;
+
+      &-dot {
+        background-color: gold;
+        height: 15px;
+        width: 15px;
+        border-radius: 50%;
+        opacity: 0;
+        animation: blinking 1s infinite;
+
+        &:first-child {
+          animation-delay: 0;
+        }
+
+        &:nth-child(2) {
+          animation-delay: .1s;
+        }
+
+        &:last-child {
+          animation-delay: .2s;
+        }
+      }
+    }
+  }
+}
+
+
+
+// BP: MAX - Tablet Landscape
+@media screen and (max-width: $bp_tablet_L) {
+  .form {
+    &__group {
+      margin-bottom: 50px;
+
+      &__label {
+        &-input {
+          padding: 20px;
+        }
+      }
+    }
+
+    &__status {
+  
+      &__box {
+        max-width: 50vw;
+  
+        &-title {
+          font-size: 28px;
+        }
+  
+        &-msg {
+          font-size: 16px;
+        }
+      }
+  
+      &__loader {
+        width: 60px;
+        height: 12px;
+  
+        &-dot {
+          height: 12px;
+          width: 12px;
+        }
+      }
+    }
+  }
+}
+
+
+// BP: MAX - Mobile
+@media screen and (max-width: $bp_mobile_P) {
+  .form {
+    &__group {
+      &__label {
+        &-input {
+          padding: 20px;
+          font-size: 18px;
+        }
+      }
+    }
+
+    &__status {
+      &__box {
+        max-width: 80vw;
+      }
+    }
+  }
+}

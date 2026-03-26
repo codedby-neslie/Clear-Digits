@@ -1,0 +1,106 @@
+.grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  padding: 0 $col-gap;
+  display: flex;
+  justify-content: space-between;
+  z-index: 100;
+  pointer-events: none;
+  user-select: none;
+
+  &-line {
+    position: relative;
+    width: 1px;
+    flex-shrink: 0;
+    flex-grow: 0;
+    background-color: $color-border;
+    transform: perspective(1px);
+
+    &.v-animated {
+      &::after{
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1px;
+        background-color: $secondary;
+        z-index: 100;
+        transform: translateY(-10vh);
+        opacity: 0.4;
+      }
+
+      &--1 {
+        &::after {
+          height: #{random(20) + 10}px;
+          animation: 20s linear 7s gridLine infinite;
+        }
+      }
+      &--2 {
+        &::after {
+          height: #{random(10) + 40}px;
+          animation: 20s linear 7.5s gridLine infinite;
+        }
+      }
+      &--3 {
+        &::after {
+          height: #{random(15) + 20}px;
+          animation: 10s linear 9s gridLine infinite;
+        }
+      }
+      &--4 {
+        &::after {
+          height: #{random(10) + 40}px;
+          animation: 15s linear 7s gridLine infinite;
+        }
+      }
+      &--5 {
+        &::after {
+          height: #{random(15) + 15}px;
+          animation: 10s linear 8.5s gridLine infinite;
+        }
+      }
+    }
+  }
+}
+
+
+// BP: MAX - Desktop
+@media screen and (max-width: $bp_desktop) {
+  .grid {
+    &-line {
+      &:nth-child(1) {
+        display: none;
+      }
+    }
+  }
+}
+
+// BP: MAX - Tablet Portrait
+@media screen and (max-width: $bp_tablet_P) {
+  .grid {
+    &-line {
+      &:nth-child(1), 
+      &:nth-child(2) {
+        display: none;
+      }
+    }
+  }
+}
+
+
+
+// BP: MAX - Mobile
+@media screen and (max-width: $bp_mobile_P) {
+  .grid {
+    &-line {
+      &:nth-child(1), 
+      &:nth-child(2),
+      &:nth-child(3) {
+        display: none;
+      }
+    }
+  }
+}

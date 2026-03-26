@@ -1,0 +1,44 @@
+.marquee {
+  position: relative;
+  background-color: $d_navy;
+  width: 100%;
+  z-index: 100;
+  height: 115px;
+  overflow: hidden;
+
+  &__scroll {
+    position: relative;
+    display: flex;
+    width: 350%;
+  }
+
+  &__content {
+    position: relative;
+    display: flex;
+
+    &-word {
+      display: inline-block;
+      font-size: 65px;
+      font-weight: 700;
+      color: gold;
+      letter-spacing: 5px;
+      transform: translateY(14px) perspective(1px);
+
+      &.v-divider {
+        padding: 0 20px;
+        opacity: 0.1;
+      }
+    }
+  }
+}
+
+
+
+// BP: MAX - Mobile
+@media screen and (max-width: $bp_mobile_P) {
+  .marquee {
+    &__scroll {
+      width: 600%;
+    }
+  }
+}

@@ -1,0 +1,86 @@
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 200;
+  pointer-events: none;
+
+  &__screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &-logo {
+      position: fixed;
+      @include pCenter;
+      width: 60px;
+      height: 60px;
+      z-index: 10;
+      transform: rotate(-90deg);
+
+      img {
+        transform-origin: center;
+        transform: scale(0.5) perspective(1px);
+        animation:  .4s zoomIn ease forwards;
+      }
+    }
+
+    &-line {
+      position: relative;
+      width: calc((100vw - ($col-gap * 2)) / 4);
+      background-color: #fff;
+      border-radius: 0.35em;
+      height: calc(100% + (0.35em * 2));
+      flex-shrink: 0;
+      pointer-events: all;
+      z-index: 2;
+
+      &-guide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1px;
+        height: 0;
+        background-color: rgba($color: $black, $alpha: 0.25);
+        transition: $transition-smoother;
+        z-index: 3;
+      }
+    }
+  }
+}
+
+
+@media screen and (max-width: $bp_desktop) {
+  .loader {
+    &__screen {
+      &-line {
+        width: calc((100vw - ($col-gap * 2)) / 3);
+
+        &:nth-last-child(1) {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+// BP: MAX - Tablet Portrait
+@media screen and (max-width: $bp_tablet_P) {
+  .loader {
+    &__screen {
+      &-line {
+        width: calc((100vw - ($col-gap * 2)) / 2);
+
+        &:nth-last-child(2) {
+          display: none;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,437 @@
+.section {
+  position: relative;
+  width: 100%;
+  padding: 200px 0;
+  color: $white;
+
+  &__title {
+    padding: 50px $col-gap;
+    width: 100%;
+    border-bottom: 1px solid $color-border;
+
+    &-text, &-counter {
+      font-size: 40px;
+      text-transform: uppercase;
+      padding-left: calc($col-gap / 2.5);
+    }
+
+    &-counter {
+      display: inline-block;
+      padding: 0;
+      margin-left: 20px;
+      opacity: 0.2;
+    }
+  }
+
+  &__content {
+    padding: 50px $col-gap;
+
+    &.v-flex {
+      display: flex;
+    }
+  }
+
+
+
+  &--kv {
+    padding: 0;
+
+    .kv {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: $col-gap;
+
+      &__pattern {
+        top: 0;
+        left: 0;
+        transform: translate(-42%, -45%);
+      }
+
+
+      &__tagline {
+        width: $double-grid-col;
+        box-sizing: content-box;
+        margin-bottom: 15vh;
+
+        &-text {
+          font-size: 40px;
+          font-weight: 400;
+          text-transform: uppercase;
+          margin-bottom: 50px;
+
+          .typer, .cursor {
+            font-weight: 700;
+            color: $secondary !important;
+          }
+        }
+      }
+
+
+      &__bigname {
+        position: absolute;
+        bottom: 8vw;
+        left: 1.3vw;
+        white-space: nowrap;
+        z-index: 1000;
+
+        &-scroll {
+          font-family: $Monument;
+          font-size: 8vw;
+          line-height: 0;
+          color: #fff;
+          padding-right: 5vw;
+
+          h1 {
+            margin: 0;
+          }
+        }
+      }
+    }
+  }
+
+
+  &--about {
+
+    .about {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+
+      &__video {
+        position: relative;
+        width: 50%;
+        display: flex;
+        justify-content: center;
+        z-index: 110;
+
+        video {
+          display: block;
+          width: $single-grid-col;
+          height: auto;
+        }
+      }
+
+      &__content {
+        position: relative;
+        width: 50%;
+        padding-right: calc($col-gap / 2);
+
+        &-text {
+          font-size: 24px;
+          text-transform: uppercase;
+          line-height: 2;
+          margin-bottom: 100px;
+        }
+
+        &-cta {
+          width: 50%;
+          margin-bottom: 200px;
+        }
+      }
+      
+    }
+  }
+
+  &--services {
+
+    .services {
+      position: relative;
+      @include dFlex(flex-start);
+      width: 100%;
+
+      &__bg {
+        top: -160vh;
+        right: 0;
+        transform: translate(60%, 50%);
+      }
+
+      &__col {
+        width: 25%;
+        padding: 0 $col-gap;
+      }
+    }
+  }
+
+  &--testimony {
+    background-color: $d_navy;
+    z-index: 1000;
+    min-height: 50vh;
+    padding: 0;
+
+    .testimony {
+      // padding: 200px 0;
+    }
+  }
+
+  &--contact {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+
+.split-read {
+  color: rgb(245, 247, 250);
+}
+
+
+
+
+// BP: MIN - High Resolution
+@media screen and (min-width: $bp_highres) {
+  .section {
+    &__title {
+      &-text, &-counter {
+        font-size: 2.8vw;
+      }
+    }
+  
+    &--kv {
+      padding: 0;
+  
+      .kv {
+        &__tagline {
+          &-text {
+            font-size: 2.8vw;
+          }
+        }
+      }
+    }
+  
+  
+    &--about {
+      .about {
+        &__content {
+          &-text {
+            font-size: 1.8vw;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// BP: MAX - Desktop
+@media screen and (max-width: $bp_desktop) {
+  .section {
+  
+    &__title {
+      padding: 50px $col-gap;
+  
+      &-text {
+        font-size: 40px;
+        padding-left: calc($col-gap / 2.5);
+      }
+    }
+  
+    &__content {
+      padding: 50px $col-gap;
+    }
+  
+  
+    &--kv {
+
+      .kv {
+        &__tagline {
+          width: calc(100% / 3);
+  
+          &-text {
+            font-size: 2.6vw;
+          }
+        }
+      }
+    }
+  
+  
+    &--about {
+      .about {
+        &__video {
+          left: -8%;
+        }
+  
+        &__content {
+          width: calc(100% / 3);
+          padding-right: 0;
+  
+          &-text {
+            font-size: 24px;
+            margin-bottom: 100px;
+          }
+  
+          &-cta {
+            width: 100%;
+            margin-bottom: 100px;
+          }
+        }
+        
+      }
+    }
+  
+    &--services {
+      .services {
+        &__col {
+          width: calc(100% / 3);
+        }
+      }
+    }
+  
+  }
+}
+
+// BP: MAX - Tablet Landscape
+@media screen and (max-width: $bp_tablet_L) {
+  .section {
+    padding: 100px 0;
+
+    &--kv {
+      padding: 0;
+      
+      .kv {
+        &__tagline {
+          width: calc((100% / 3) * 2);
+  
+          &-text {
+            font-size: 4vw;
+          }
+
+          &-cta {
+            width: 50%;
+          }
+        }
+      }
+    }
+
+    &--about {
+      .about {
+        &__video {
+          left: -7%;
+          width: calc(100% / 3);
+        }
+  
+        &__content {
+          width: calc((100% / 3) * 2);
+  
+          &-text {
+            font-size: 24px;
+            margin-bottom: 100px;
+          }
+  
+          &-cta {
+            width: 50%;
+            margin-bottom: 100px;
+          }
+        }
+        
+      }
+    }
+  }
+}
+
+
+// BP: MAX - Tablet Portrait
+@media screen and (max-width: $bp_tablet_P) {
+  .section {
+    &--kv {
+      .kv {
+        &__tagline {
+          width: 50%;
+  
+          &-text {
+            font-size: 3.9vw;
+          }
+
+          &-cta {
+            width: 100%;
+          }
+        }
+      }
+    }
+
+    &--about {
+      .about {
+        &__content {
+          width: 50%;
+  
+          &-text {
+            font-size: 16px;
+            margin-bottom: 50px;
+          }
+  
+          &-cta {
+            width: 100%;
+            margin-bottom: 50px;
+          }
+        }
+      }
+    }
+
+    &--services {
+      .services {
+        &__col {
+          width: 50%;
+        }
+      }
+    }
+  }
+}
+
+
+// BP: MAX - Mobile
+@media screen and (max-width: $bp_mobile_P) {
+  .section {
+    &--kv {
+      .kv {
+        height: 80vh;
+
+        &__tagline {
+          width: 100%;
+          z-index: 100;
+  
+          &-text {
+            font-size: 11vw;
+            font-weight: 700;
+
+            .typer {
+              display: block;
+            }
+          }
+        }
+
+        &__bigname {
+          bottom: 8vw;
+          left: 1.3vw;
+  
+          &-scroll {
+            font-size: 14vw;
+            padding-right: 9vw;
+          }
+        }
+      }
+    }
+
+    &--about {
+      .about {
+        &__video {
+          display: none;
+        }
+
+        &__content {
+          width: 100%;
+        }
+      }
+    }
+
+    &--services {
+      .services {
+        &__col {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
